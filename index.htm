@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Το Μεράκι της Γιωτάννας</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --peach: #F0C9A0;
+      --peach-light: #F7DFC4;
+      --peach-dark: #D4A87A;
+      --blue: #5B7FA6;
+      --blue-dark: #3D5F82;
+      --blue-light: #8AAAC8;
+      --terracotta: #C0613A;
+      --cream: #FBF4EC;
+      --warm-white: #FDF8F2;
+      --stone: #9E8E7E;
+      --dark: #2C2016;
+      --text: #3A2E24;
+    }
+ 
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+ 
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      font-family: 'Raleway', sans-serif;
+      background: var(--warm-white);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+ 
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 3rem;
+      background: rgba(251, 244, 236, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(91,127,166,0.15);
+      transition: box-shadow 0.3s;
+    }
+ 
+    nav.scrolled { box-shadow: 0 2px 24px rgba(44,32,22,0.10); }
+ 
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--blue-dark);
+      letter-spacing: 0.02em;
+    }
+ 
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+ 
+    .nav-links a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text);
+      text-decoration: none;
+      position: relative;
+      transition: color 0.2s;
+    }
+ 
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 1px;
+      background: var(--blue);
+      transform: scaleX(0);
+      transition: transform 0.3s;
+    }
+ 
+    .nav-links a:hover { color: var(--blue); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .text-gradient {
+      color: #1c0f4a;
+      background-image: linear-gradient(
+        45deg,
+        #3D5F82 ,
+        #8AAAC8 50%,
+        #C0613A 100%
+      );
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+ 
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--cream);
+      padding: 6rem 2rem 4rem;
+    }
+ 
+    /* Cobblestone-inspired texture */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse at 30% 70%, rgba(91,127,166,0.08) 0%, transparent 55%),
+        radial-gradient(ellipse at 80% 20%, rgba(192,97,58,0.06) 0%, transparent 50%),
+        radial-gradient(ellipse at 60% 90%, rgba(240,201,160,0.3) 0%, transparent 40%);
+      pointer-events: none;
+    }
+ 
+    /* Decorative arch */
+    .hero-arch {
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 500px;
+      height: 500px;
+      border: 2px solid rgba(91,127,166,0.12);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+ 
+    .logo-mark {
+      position: relative;
+      margin-bottom: 2.5rem;
+      animation: fadeUp 1s ease both;
+    }
+ 
+    /* SVG Logo */
+    .logo-svg {
+      width: 220px;
+      height: auto;
+      filter: drop-shadow(0 4px 20px rgba(91,127,166,0.15));
+    }
+ 
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      font-weight: 300;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 1.5rem;
+      animation: fadeUp 1s ease 0.15s both;
+    }
+ 
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-style: italic;
+      font-weight: 700;
+      color: var(--blue-dark);
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+      animation: fadeUp 1s ease 0.25s both;
+    }
+ 
+    .hero-title span {
+      color: var(--terracotta);
+      display: block;
+    }
+ 
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-style: italic;
+      color: var(--stone);
+      margin: 1.5rem 0 3rem;
+      animation: fadeUp 1s ease 0.35s both;
+    }
+ 
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 1s ease 0.45s both;
+    }
+ 
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2.4rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: all 0.25s;
+      cursor: pointer;
+    }
+ 
+    .btn-primary {
+      background: var(--blue-dark);
+      color: var(--warm-white);
+      border: 2px solid var(--blue-dark);
+    }
+ 
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--blue-dark);
+    }
+ 
+    .btn-secondary {
+      background: transparent;
+      color: var(--terracotta);
+      border: 2px solid var(--terracotta);
+    }
+ 
+    .btn-secondary:hover {
+      background: var(--terracotta);
+      color: white;
+    }
+ 
+    /* Scroll indicator */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      animation: fadeUp 1s ease 0.6s both;
+    }
+ 
+    .scroll-hint span {
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--stone);
+    }
+ 
+    .scroll-line {
+      width: 1px;
+      height: 48px;
+      background: linear-gradient(to bottom, var(--stone), transparent);
+      animation: scrollLine 2s ease-in-out infinite;
+    }
+ 
+    /* ── SECTION SHARED ── */
+    section { padding: 7rem 2rem; }
+ 
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 0.75rem;
+      display: block;
+    }
+ 
+    .section-title {
+      font-family: 'Raleway', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-style: italic;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+ 
+    .section-divider {
+      width: 60px;
+      height: 2px;
+      background: var(--terracotta);
+      margin: 0 auto 2rem;
+    }
+ 
+    .section-divider.left { margin-left: 0; }
+ 
+    /* ── ABOUT ── */
+    .about {
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+ 
+    .about::before {
+      content: '';
+      position: absolute;
+      right: -100px;
+      top: -100px;
+      width: 500px;
+      height: 500px;
+      border: 60px solid rgba(240,201,160,0.2);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+ 
+    .about-inner {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+ 
+    .about-header {
+      margin-bottom: 3rem;
+    }
+ 
+    /* Fade transition for the text side */
+    #about-text {
+      transition: opacity 0.25s ease;
+    }
+    #about-text.fading { opacity: 0; }
+
+        /* Accordion */
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+ 
+    .acc-item {
+      border: 1px solid rgba(91,127,166,0.18);
+      border-radius: 6px;
+      overflow: hidden;
+      background: var(--warm-white);
+      transition: box-shadow 0.3s;
+    }
+ 
+    .acc-item.open {
+      box-shadow: 0 8px 32px rgba(61,95,130,0.13);
+    }
+ 
+    .acc-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+      padding: 1.4rem 1.6rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.2s;
+    }
+ 
+    .acc-trigger:hover { background: rgba(91,127,166,0.04); }
+    .acc-item.open .acc-trigger { background: var(--blue-dark); }
+ 
+    .acc-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(91,127,166,0.12);
+      transition: background 0.2s, border-color 0.2s;
+    }
+ 
+    .acc-item.open .acc-icon {
+      background: rgba(255,255,255,0.15);
+      border-color: rgba(255,255,255,0.2);
+    }
+ 
+    .acc-label {
+      flex: 1;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--dark);
+      letter-spacing: 0.01em;
+      transition: color 0.2s;
+    }
+ 
+    .acc-item.open .acc-label { color: white; }
+ 
+    .acc-chevron {
+      font-size: 0.8rem;
+      color: var(--stone);
+      transition: transform 0.35s ease, color 0.2s;
+      flex-shrink: 0;
+    }
+ 
+    .acc-item.open .acc-chevron {
+      transform: rotate(180deg);
+      color: rgba(255,255,255,0.7);
+    }
+ 
+    .acc-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.4s ease;
+    }
+ 
+    .acc-item.open .acc-body {
+      grid-template-rows: 1fr;
+    }
+ 
+    .acc-body-inner {
+      overflow: hidden;
+    }
+ 
+    .acc-content {
+      padding: 1.6rem 1.8rem 1.8rem;
+      border-top: 1px solid rgba(91,127,166,0.1);
+    }
+ 
+    .acc-content p {
+      font-size: 0.93rem;
+      line-height: 1.9;
+      color: var(--text);
+      margin-bottom: 0.9rem;
+    }
+ 
+    .acc-content p:last-child { margin-bottom: 0; }
+ 
+    /* ── MENU ── */
+    .menu {
+      background: var(--warm-white);
+    }
+ 
+    .menu-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+ 
+    .menu-header { text-align: center; margin-bottom: 4rem; }
+ 
+    .menu-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 3rem;
+      border: 1px solid rgba(91,127,166,0.2);
+      border-radius: 3px;
+      overflow: hidden;
+      width: fit-content;
+      margin: 0 auto 3.5rem;
+    }
+ 
+    .menu-tab {
+      padding: 0.7rem 1.6rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--stone);
+      transition: all 0.2s;
+      border-right: 1px solid rgba(91,127,166,0.2);
+    }
+ 
+    .menu-tab:last-child { border-right: none; }
+    .menu-tab.active { background: var(--blue-dark); color: white; }
+    .menu-tab:hover:not(.active) { background: var(--peach-light); color: var(--blue-dark); }
+ 
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+ 
+    .menu-category { display: none; }
+    .menu-category.active { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+ 
+    .menu-item {
+      background: var(--cream);
+      border: 1px solid rgba(91,127,166,0.1);
+      border-radius: 4px;
+      padding: 1.6rem;
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+      transition: box-shadow 0.25s, transform 0.25s;
+    }
+ 
+    .menu-item:hover {
+      box-shadow: 0 8px 30px rgba(91,127,166,0.1);
+      transform: translateY(-2px);
+    }
+ 
+    .menu-item-icon {
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      width: 48px;
+      height: 48px;
+      background: var(--warm-white);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(91,127,166,0.12);
+    }
+ 
+    .menu-item-info { flex: 1; }
+ 
+    .menu-item-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+      color: var(--dark);
+    }
+ 
+    .menu-item-desc {
+      font-size: 0.8rem;
+      color: var(--stone);
+      line-height: 1.5;
+      margin-bottom: 0.5rem;
+    }
+ 
+    .menu-item-price {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--terracotta);
+      letter-spacing: 0.05em;
+    }
+ 
+    /* ── SPECIALS BANNER ── */
+    .specials-banner {
+      background: var(--blue-dark);
+      padding: 4rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+ 
+    .specials-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 30px,
+        rgba(255,255,255,0.02) 30px,
+        rgba(255,255,255,0.02) 60px
+      );
+    }
+ 
+    .specials-banner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-style: italic;
+      color: var(--peach-light);
+      margin-bottom: 1rem;
+    }
+ 
+    .specials-banner p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 550px;
+      margin: 0 auto 2rem;
+    }
+ 
+    /* ── GALLERY / ATMOSPHERE ── */
+    .atmosphere {
+      background: var(--cream);
+      padding: 7rem 2rem;
+    }
+ 
+    .atmosphere-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+ 
+    .atmosphere-header { text-align: center; margin-bottom: 4rem; }
+ 
+    .atmosphere-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      grid-template-rows: 200px 200px;
+      gap: 1rem;
+    }
+ 
+    .atm-card {
+      background: var(--peach);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+      transition: transform 0.3s;
+    }
+ 
+    .atm-card:hover { transform: scale(0.98); }
+    .atm-card:first-child { grid-row: span 2; font-size: 5rem; }
+ 
+    .atm-card-2 { background: var(--blue-light); }
+    .atm-card-3 { background: var(--peach-dark); }
+    .atm-card-4 { background: var(--terracotta); min-height: 200px;}
+    .atm-card-5 { background: var(--blue); min-height: 200px;}
+ 
+    .atm-static {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 1.2rem 1rem;
+      background: linear-gradient(to top, rgba(44,32,22,0.45) 0%, transparent 55%);
+      transition: opacity 0.3s;
+    }
+ 
+    .atm-static-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.95rem;
+      font-style: italic;
+      font-weight: 700;
+      color: white;
+      letter-spacing: 0.05em;
+      text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+      margin-bottom: 0;
+      transition: transform 0.3s;
+    }
+ 
+    .atm-static-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.85);
+      text-align: center;
+      line-height: 1.4;
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      margin-top: 0;
+      transition: max-height 0.4s ease, opacity 0.35s ease, margin-top 0.3s ease;
+    }
+ 
+    .atm-card:hover .atm-static-title {
+      transform: translateY(-4px);
+    }
+ 
+    .atm-card:hover .atm-static-desc {
+      max-height: 180px;
+      opacity: 1;
+      margin-top: 0.4rem;
+    }
+ 
+    .atm-overlay { display: none; }
+ 
+    /* ── CONTACT / LOCATION ── */
+    .contact {
+      background: var(--warm-white);
+      padding: 7rem 2rem;
+    }
+ 
+    .contact-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+ 
+    .contact-info { }
+ 
+    .contact-detail {
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(91,127,166,0.1);
+    }
+ 
+    .contact-detail:last-of-type { border-bottom: none; }
+ 
+    .contact-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--blue-dark);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+ 
+    .contact-detail h4 {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--stone);
+      margin-bottom: 0.3rem;
+    }
+ 
+    .contact-detail p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--dark);
+      line-height: 1.5;
+    }
+ 
+    .map-placeholder {
+      background: var(--peach-light);
+      border-radius: 6px;
+      height: 380px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 1rem;
+      border: 2px solid rgba(91,127,166,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+ 
+    .map-placeholder::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(rgba(91,127,166,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(91,127,166,0.05) 1px, transparent 1px);
+      background-size: 30px 30px;
+    }
+ 
+    .map-pin { font-size: 3rem; animation: bounce 2s ease-in-out infinite; }
+ 
+    .map-placeholder p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--blue-dark);
+      position: relative;
+    }
+ 
+    .map-placeholder a {
+      position: relative;
+      color: var(--terracotta);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-bottom: 1px solid var(--terracotta);
+      padding-bottom: 2px;
+    }
+ 
+    /* ── HOURS TABLE ── */
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+ 
+    .hours-table tr { border-bottom: 1px solid rgba(91,127,166,0.08); }
+    .hours-table tr:last-child { border-bottom: none; }
+ 
+    .hours-table td {
+      padding: 0.6rem 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+    }
+ 
+    .hours-table td:last-child {
+      text-align: right;
+      color: var(--blue-dark);
+      font-weight: 600;
+    }
+ 
+    .hours-table tr.today td { color: var(--terracotta); font-weight: 600; }
+ 
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      color: rgba(255,255,255,0.6);
+      padding: 3rem 2rem;
+      text-align: center;
+    }
+ 
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-style: italic;
+      color: var(--peach-light);
+      margin-bottom: 1rem;
+    }
+ 
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+ 
+    .footer-links a {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+ 
+    .footer-links a:hover { color: var(--peach-light); }
+ 
+    footer p {
+      font-size: 0.75rem;
+      opacity: 0.4;
+    }
+ 
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+ 
+    @keyframes scrollLine {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.2; }
+    }
+ 
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+ 
+    /* ── MOBILE ── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+ 
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-visual { grid-template-columns: 1fr; }
+      .about-card:first-child { grid-column: span 1; }
+ 
+      .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+ 
+      .atmosphere-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: repeat(3, 200px);
+      }
+      .atm-card:first-child { grid-column: span 2; }
+ 
+      .menu-tabs { flex-wrap: wrap; width: 100%; }
+      .menu-tab { flex: 1; min-width: 120px; }
+    }
+ 
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-logo">Το Μεράκι της Γιωτάννας</div>
+  <ul class="nav-links">
+    <li><a href="#about">Σχετικά</a></li>
+    <li><a href="#menu">Μενού</a></li>
+    <li><a href="#atmosphere">Χώρος</a></li>
+    <li><a href="#contact">Επικοινωνία</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <!--<div class="hero-arch"></div>-->
+
+  <div class="logo-mark">
+    <img src="building2.png" style="filter:opacity(0.5)">
+    <!-- Handcrafted SVG Logo 
+    <svg class="logo-svg" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+      <!-- Outer circle -->
+      <!-- <circle cx="110" cy="110" r="105" fill="none" stroke="#5B7FA6" stroke-width="1.5"/>
+      <!-- Inner circle -->
+      <!-- <circle cx="110" cy="110" r="94" fill="none" stroke="#5B7FA6" stroke-width="0.5" stroke-dasharray="4 4"/>
+      <!-- Plate / dish silhouette -->
+      <!-- <ellipse cx="110" cy="120" rx="62" ry="12" fill="none" stroke="#C0613A" stroke-width="1.2"/>
+      <path d="M48 120 Q110 60 172 120" fill="none" stroke="#C0613A" stroke-width="1.2"/>
+      <!-- Fork -->
+      <!-- <line x1="82" y1="82" x2="82" y2="145" stroke="#3D5F82" stroke-width="2" stroke-linecap="round"/>
+      <line x1="78" y1="82" x2="78" y2="100" stroke="#3D5F82" stroke-width="1.5" stroke-linecap="round"/>
+      <line x1="86" y1="82" x2="86" y2="100" stroke="#3D5F82" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Knife -->
+      <!-- <line x1="138" y1="82" x2="138" y2="145" stroke="#3D5F82" stroke-width="2" stroke-linecap="round"/>
+      <path d="M138 82 Q148 90 138 105" fill="rgba(91,127,166,0.2)" stroke="#3D5F82" stroke-width="1.2"/>
+      <!-- Ornamental top flourish -->
+      <!-- <path d="M90 55 Q110 45 130 55" fill="none" stroke="#C0613A" stroke-width="1.2"/>
+      <circle cx="110" cy="43" r="3" fill="#C0613A"/>
+      <circle cx="90" cy="55" r="2" fill="#5B7FA6"/>
+      <circle cx="130" cy="55" r="2" fill="#5B7FA6"/>
+      <!-- Stars / dots -->
+      <!-- <circle cx="60" cy="90" r="1.5" fill="#F0C9A0"/>
+      <circle cx="160" cy="90" r="1.5" fill="#F0C9A0"/>
+      <circle cx="55" cy="115" r="1" fill="#F0C9A0"/>
+      <circle cx="165" cy="115" r="1" fill="#F0C9A0"/>
+      <!-- Text arc (decorative label) -->
+      <!-- <path id="topArc" d="M35 110 A75 75 0 0 1 185 110" fill="none"/>
+      <text font-family="Cormorant Garamond, serif" font-size="11" fill="#3D5F82" letter-spacing="3" font-style="italic">
+        <textPath href="#topArc" startOffset="10%">ΕΣΤΙΑΤΟΡΙΟ·ΑΓΙΟΣ ΛΟΥΚΑΣ</textPath>
+      </text>
+    </svg>-->
+  </div>
+
+  <p class="hero-subtitle">Αυθεντική ελληνική κουζίνα</p>
+  <h1 class="hero-title text-gradient">
+    Το Μεράκι<span>της Γιωτάννας</span>
+  </h1>
+  <p class="hero-tagline">Γεύσεις που μαγεύουν, στιγμές που μένουν</p>
+
+  <div class="hero-cta">
+    <a href="#menu" class="btn btn-primary">Δείτε το Μενού</a>
+    <a href="#contact" class="btn btn-secondary">Κάντε Κράτηση</a>
+  </div>
+
+  <!--<div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>-->
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner reveal">
+    <div class="about-header">
+      <span class="section-label">Η Ιστορία μας</span>
+      <h2 class="section-title">Μαγειρεμένο με Μεράκι</h2>
+      <div class="section-divider left"></div>
+    </div>
+ 
+    <div class="accordion">
+ 
+      <div class="acc-item open">
+        <button class="acc-trigger" onclick="toggleAcc(this)">
+          <span class="acc-icon">🏠</span>
+          <span class="acc-label">Ζεστή Ατμόσφαιρα</span>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="acc-content">
+              <p>Μπαίνοντας στο Μεράκι της Γιωτάννας, το πρώτο πράγμα που νιώθεις είναι ότι ανήκεις εδώ. Ο χώρος σχεδιάστηκε με προσοχή στη λεπτομέρεια — από τα ζεστά χρώματα των τοίχων έως τα ξύλινα τραπέζια που μυρίζουν ιστορία.</p>
+              <p>Τα χαμηλά φώτα το βράδυ, οι υφάσματινες πετσέτες, τα χειροποίητα κεραμικά — τίποτα δεν είναι τυχαίο. Η Γιωτάννα πίστευε ότι η ατμόσφαιρα είναι το πρώτο συστατικό κάθε γεύματος, πριν καν έρθει το φαγητό στο τραπέζι.</p>
+              <p>Ανοιχτός χώρος για οικογένειες με παιδιά, ρομαντικά ζευγάρια και παρέες φίλων — εδώ όλοι νιώθουν καλοδεχούμενοι. Έχουμε και αίθριο για τις ζεστές μέρες, κάτω από τη μεγάλη λεμονιά που μεγάλωσε μαζί με το μαγαζί.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="acc-item">
+        <button class="acc-trigger" onclick="toggleAcc(this)">
+          <span class="acc-icon">🌿</span>
+          <span class="acc-label">Φρέσκα Υλικά</span>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="acc-content">
+              <p>Κάθε πρωί, πριν ανοίξει το μαγαζί, η Γιωτάννα επισκέπτεται τους παραγωγούς της. Λαχανικά από αγροκτήματα της Αττικής, τυριά από μικρές οικογενειακές τυροκομίες, κρέας από επιλεγμένους κτηνοτρόφους — η αλυσίδα είναι σύντομη και διαφανής.</p>
+              <p>Δεν χρησιμοποιούμε κατεψυγμένα προϊόντα. Ποτέ. Αυτό σημαίνει ότι το μενού αλλάζει με τις εποχές — γιατί τα υλικά ορίζουν το πιάτο, όχι το αντίστροφο.</p>
+              <p>Γευτείτε τη ντομάτα στη σαλάτα μας και θα καταλάβετε αμέσως τη διαφορά. Μερικές φορές τα απλά πράγματα, όταν γίνονται σωστά, είναι τα πιο εντυπωσιακά.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="acc-item">
+        <button class="acc-trigger" onclick="toggleAcc(this)">
+          <span class="acc-icon">👨‍🍳</span>
+          <span class="acc-label">Χειροποίητα</span>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="acc-content">
+              <p>Στο Μεράκι δεν υπάρχουν έτοιμες σάλτσες σε κονσέρβα ή προ-μαγειρεμένα υλικά. Όλα φτιάχνονται από την αρχή, κάθε μέρα. Η ζύμη της πίτσας ξεκουράζεται 48 ώρες. Ο ζωμός για τη σούπα σιγοβράζει από το προηγούμενο βράδυ.</p>
+              <p>Οι συνταγές έχουν τις ρίζες τους σε οικογενειακά τετράδια — σημειώσεις της γιαγιάς, αλλαγές της μητέρας, νέες ιδέες της Γιωτάννας. Παράδοση και καινοτομία σε κάθε πιάτο, χωρίς να χάνεται η ψυχή.</p>
+              <p>Τα γλυκά μας είναι η πιο χαρακτηριστική έκφραση αυτής της φιλοσοφίας — χειροποίητα κάθε πρωί, με τοπικά φρούτα και σοκολάτα υψηλής ποιότητας.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+      <div class="acc-item">
+        <button class="acc-trigger" onclick="toggleAcc(this)">
+          <span class="acc-icon">⭐</span>
+          <span class="acc-label">Μοναδική Εμπειρία</span>
+          <span class="acc-chevron">▼</span>
+        </button>
+        <div class="acc-body">
+          <div class="acc-body-inner">
+            <div class="acc-content">
+              <p>Το Μεράκι δεν είναι απλώς ένα εστιατόριο — είναι μια εμπειρία που ξεκινά από τη στιγμή που χτυπάς την πόρτα. Ο σερβιτόρος που σε καλωσορίζει ξέρει το όνομά σου αν έχεις ξαναέρθει. Το νερό φτάνει στο τραπέζι πριν το ζητήσεις.</p>
+              <p>Οι γεύσεις που δημιουργεί η Γιωτάννα έχουν σχεδιαστεί για να μένουν. Η πρώτη μπουκιά από το burger μας, η τελευταία κουταλιά από το fondant σοκολάτας — στιγμές που αποθηκεύεις ως αναμνήσεις, όχι απλώς ως γεύματα.</p>
+              <p>Κάθε μήνα διοργανώνουμε βραδιές με θεματικό μενού και εποχιακές εκπλήξεις. Ακολουθήστε μας στα social media ή ελάτε και αφεθείτε στη Γιωτάννα να αποφασίσει για εσάς.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+ 
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="menu-inner">
+    <div class="menu-header reveal">
+      <span class="section-label">Γαστρονομία</span>
+      <h2 class="section-title">Το Μενού μας</h2>
+      <div class="section-divider"></div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--stone);max-width:500px;margin:0 auto;">
+        Κάθε γεύση είναι μια ιστορία. Διαλέξτε τη δική σας.
+      </p>
+    </div>
+
+    <div class="menu-tabs reveal">
+      <button class="menu-tab active" onclick="switchTab(this,'pizza')">🍕 Πίτσες</button>
+      <button class="menu-tab" onclick="switchTab(this,'burgers')">🍔 Burgers</button>
+      <button class="menu-tab" onclick="switchTab(this,'meats')">🍢 Σουβλάκια</button>
+      <button class="menu-tab" onclick="switchTab(this,'sandwiches')">🥪 Σάντουιτς</button>
+      <button class="menu-tab" onclick="switchTab(this,'pasta')">🍝 Pasta</button>
+      <button class="menu-tab" onclick="switchTab(this,'sweets')">🍮 Γλυκά</button>
+    </div>
+
+    <!-- PIZZA -->
+    <div class="menu-category active" id="cat-pizza">
+      <div class="menu-item">
+        <div class="menu-item-icon">🍕</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Margherita del Cuore</div>
+          <div class="menu-item-desc">Σάλτσα ντομάτας, φρέσκια μοτσαρέλα, βασιλικός, ελαιόλαδο</div>
+          <div class="menu-item-price">€9.50</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-icon">🍕</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Ελληνική Φλόγα</div>
+          <div class="menu-item-desc">Φέτα, ελιές Καλαμάτας, πιπεριές Φλωρίνης, ρίγανη</div>
+          <div class="menu-item-price">€11.00</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-icon">🍕</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Carnivora</div>
+          <div class="menu-item-desc">Πεπερόνι, μπέικον, κιμάς μοσχαρίσιος, μανιτάρια, τυρί</div>
+          <div class="menu-item-price">€13.50</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-icon">🍕</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Τεσσάρων Τυριών</div>
+          <div class="menu-item-desc">Μοτσαρέλα, γκούντα, παρμεζάνα, γκοργκοντζόλα</div>
+          <div class="menu-item-price">€12.00</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-icon">🍕</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Πίτσα Γιωτάννας</div>
+          <div class="menu-item-desc">Η ειδική δημιουργία της σεφ — κάθε εβδομάδα νέα έκπληξη!</div>
+          <div class="menu-item-price">€14.00</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-icon">🍕</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Veggie Garden</div>
+          <div class="menu-item-desc">Κολοκυθάκι, ντομάτα, μελιτζάνα, πιπεριές, πέστο</div>
+          <div class="menu-item-price">€10.50</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BURGERS -->
+    <div class="menu-category" id="cat-burgers">
+      <div class="menu-item">
+        <div class="menu-item-icon">🍔</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Classic Smash</div>
+          <div class="menu-item-desc">Μοσχαρίσιο μπιφτέκι, τσέντερ, μαρούλι, ντομάτα, ειδική σάλτσα</div>
+          <div class="menu-item-price">€10.00</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-icon">🍔</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Μεράκι Burger</div>
+          <div class="menu-item-desc">Διπλό μπιφτέκι, μπέικον, γκούντα, καραμελωμένα κρεμμύδια, τρούφα</div>
+          <div class="menu-item-price">€14.50</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-icon">🍔</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Greek Feta Burger</div>
+          <div class="menu-item-desc">Αρνίσιο μπιφτέκι, φέτα, τζατζίκι, κόκκινα κρεμμύδια, ρόκα</div>
+          <div class="menu-item-price">€12.00</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-icon">🍔</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Crispy Chicken</div>
+          <div class="menu-item-desc">Τραγανό κοτόπουλο, coleslaw, pickles, μέλι-μουστάρδα</div>
+          <div class="menu-item-price">€11.00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MEATS -->
+    <div class="menu-category" id="cat-meats">
+      <div class="menu-item">
+        <div class="menu-item-icon">🍢</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Σουβλάκια Χοιρινά</div>
+          <div class="menu-item-desc">Χοιρινό σε σουβλάκι, ρίγανη, λεμόνι, με πίτα ή χωρίς</div>
+          <div class="menu-item-price">€2.50 / τεμ.</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-icon">🍢</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Κεμπάπ Σπέσιαλ</div>
+          <div class="menu-item-desc">Χειροποίητο κεμπάπ με μπαχαρικά της Γιωτάννας, σάλτσα γιαούρτι</div>
+          <div class="menu-item-price">€3.00 / τεμ.</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-icon">🍢</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Πλατώ Μεικτό</div>
+          <div class="menu-item-desc">Χοιρινά σουβλάκια, κεμπάπ, μπιφτέκι, πίτα, σάλτσες</div>
+          <div class="menu-item-price">€18.00</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-icon">🍢</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Σουβλάκια Κοτόπουλο</div>
+          <div class="menu-item-desc">Μαριναρισμένο κοτόπουλο, λαχανικά, σάλτσα χαρίσσα</div>
+          <div class="menu-item-price">€2.80 / τεμ.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SANDWICHES -->
+    <div class="menu-category" id="cat-sandwiches">
+      <div class="menu-item">
+        <div class="menu-item-icon">🥪</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Club Sandwich Κλασικό</div>
+          <div class="menu-item-desc">Κοτόπουλο, μπέικον, τυρί, μαρούλι, ντομάτα, μαγιονέζα</div>
+          <div class="menu-item-price">€9.00</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-icon">🥪</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Club Τόνου</div>
+          <div class="menu-item-desc">Τόνος, κρεμώδες τυρί, αγγούρι, κόκκινο κρεμμύδι, σάλτσα λεμονιού</div>
+          <div class="menu-item-price">€8.50</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-icon">🥪</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Μεσογειακό Club</div>
+          <div class="menu-item-desc">Φέτα, ψητά λαχανικά, πέστο, ρόκα, ντοματίνια</div>
+          <div class="menu-item-price">€8.50</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-icon">🥪</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Γιωτάννας Special Club</div>
+          <div class="menu-item-desc">Μοσχαρίσιο ψητό, ρόκα, γκούντα, καραμελωμένα κρεμμύδια, aioli</div>
+          <div class="menu-item-price">€11.00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PASTA -->
+    <div class="menu-category" id="cat-pasta">
+      <div class="menu-item">
+        <div class="menu-item-icon">🍝</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Spaghetti Bolognese</div>
+          <div class="menu-item-desc">Κλασική σάλτσα κρέατος, παρμεζάνα, φρέσκος βασιλικός</div>
+          <div class="menu-item-price">€11.00</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-icon">🍝</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Penne Arrabbiata</div>
+          <div class="menu-item-desc">Καυτερή σάλτσα ντομάτας, σκόρδο, μαϊντανός</div>
+          <div class="menu-item-price">€9.50</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-icon">🍝</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Tagliatelle Κοτόπουλο</div>
+          <div class="menu-item-desc">Κρεμώδης σάλτσα με κοτόπουλο, μανιτάρια και παρμεζάνα</div>
+          <div class="menu-item-price">€13.00</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-icon">🍝</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Pasta del Mare</div>
+          <div class="menu-item-desc">Γαρίδες, μύδια, σκόρδο, λευκό κρασί, ντομάτα, μαϊντανός</div>
+          <div class="menu-item-price">€15.50</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-icon">🍝</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Rigatoni 4 Formaggi</div>
+          <div class="menu-item-desc">Τεσσάρων τυριών σάλτσα, walnut oil, φρέσκια πιπεριά</div>
+          <div class="menu-item-price">€12.00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SWEETS -->
+    <div class="menu-category" id="cat-sweets">
+      <div class="menu-item">
+        <div class="menu-item-icon">🍮</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Κρεμ Μπρουλέ</div>
+          <div class="menu-item-desc">Βανίλια Ταΐτης, καραμελωμένη κρούστα ζάχαρης</div>
+          <div class="menu-item-price">€5.50</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-icon">🍫</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Fondant Σοκολάτα</div>
+          <div class="menu-item-desc">Ζεστό κέικ σοκολάτας με υγρή καρδιά, παγωτό βανίλια</div>
+          <div class="menu-item-price">€6.50</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-icon">🍰</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Cheesecake Φράουλα</div>
+          <div class="menu-item-desc">Κρεμώδες cheesecake, σάλτσα φράουλας, νωπά φρούτα</div>
+          <div class="menu-item-price">€6.00</div>
+        </div>
+      </div>
+      <div class="menu-item">
+        <div class="menu-item-icon">🍯</div>
+        <div class="menu-item-info">
+          <div class="menu-item-name">Γλυκό Γιωτάννας</div>
+          <div class="menu-item-desc">Σπιτικό γλυκό κουταλιού εποχής με κρέμα γάλακτος</div>
+          <div class="menu-item-price">€5.00</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALS BANNER -->
+<div class="specials-banner">
+  <h2>Σήμερα στην Κουζίνα...</h2>
+  <p>Ρωτήστε για το πιάτο της ημέρας — ό,τι πιο φρέσκο έχει ετοιμάσει η Γιωτάννα!</p>
+  <a href="tel:+302101234567" class="btn btn-secondary" style="border-color:var(--peach);color:var(--peach);">Καλέστε μας</a>
+</div>
+
+<!-- ATMOSPHERE -->
+<section class="atmosphere" id="atmosphere">
+  <div class="atmosphere-inner">
+    <div class="atmosphere-header reveal">
+      <span class="section-label">Ο Χώρος μας</span>
+      <h2 class="section-title">Μια Γωνιά που Ξεχνάς τα Πάντα</h2>
+      <div class="section-divider"></div>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;color:var(--stone);max-width:500px;margin:0 auto;">
+        Εμπνευσμένο από την παραδοσιακή αρχιτεκτονική, ζεστό χρώματα και ανοιχτές αγκαλιές.
+      </p>
+    </div>
+    <div class="atmosphere-grid reveal">
+      <div class="atm-card" style="background:var(--peach);">
+        <span>🏛️</span>
+        <div class="atm-static">
+          <div class="atm-static-title">Αρχοντικός Χώρος</div>
+          <div class="atm-static-desc">Εμπνευσμένος από την παραδοσιακή ελληνική αρχιτεκτονική, ο χώρος μας σε καλωσορίζει με ζεστά χρώματα και λεπτές διακοσμητικές λεπτομέρειες.</div>
+        </div>
+      </div>
+      <div class="atm-card atm-card-2">
+        <span>🌺</span>
+        <div class="atm-static">
+          <div class="atm-static-title">Ανθισμένος Κήπος</div>
+          <div class="atm-static-desc">Η αυλή μας γεμάτη με εποχιακά λουλούδια και αρωματικά βότανα — το τέλειο σκηνικό για ένα καλοκαιρινό γεύμα στον ήλιο.</div>
+        </div>
+      </div>
+      <div class="atm-card atm-card-3">
+        <span>🕯️</span>
+        <div class="atm-static">
+          <div class="atm-static-title">Ρομαντικό Φως</div>
+          <div class="atm-static-desc">Τα βράδια, το μαλακό φως των κεριών δημιουργεί μια ατμόσφαιρα που κάνει κάθε δείπνο να νιώθει σαν ειδική περίσταση.</div>
+        </div>
+      </div>
+      <div class="atm-card atm-card-4" style="background:var(--blue-light);">
+        <span>🎵</span>
+        <div class="atm-static">
+          <div class="atm-static-title">Ζωντανή Μουσική</div>
+          <div class="atm-static-desc">Κάθε Παρασκευή και Σάββατο βράδυ, ζωντανή μουσική απογειώνει τη διάθεση — από ελληνικά λαϊκά μέχρι jazz αποχρώσεις.</div>
+        </div>
+      </div>
+      <div class="atm-card atm-card-5" style="background:var(--peach-dark);">
+        <span>🍷</span>
+        <div class="atm-static">
+          <div class="atm-static-title">Επιλεγμένα Κρασιά</div>
+          <div class="atm-static-desc">Μια κυκλική συλλογή από εγχώρια και διεθνή κρασιά, επιλεγμένα προσεκτικά για να συνοδεύουν τέλεια κάθε γεύμα σας.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <span class="section-label">Βρείτε μας</span>
+      <h2 class="section-title">Επικοινωνία & Ώρες</h2>
+      <div class="section-divider left"></div>
+
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Διεύθυνση</h4>
+          <p>Πλατεία Κεντρική<br>Άγιος Λουκάς, 34500</p>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h4>Τηλέφωνο</h4>
+          <p>+30 210 123 4567</p>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <h4>Email</h4>
+          <p>info@meraki-giotannas.gr</p>
+        </div>
+      </div>
+
+      <div class="contact-detail">
+        <div class="contact-icon">📱</div>
+        <div>
+          <h4>Social Media</h4>
+          <p>@meraki.giotannas</p>
+        </div>
+      </div>
+
+      <h3 style="font-family:'Playfair Display',serif;font-size:1.3rem;font-style:italic;margin-bottom:1rem;color:var(--dark);">Ωράριο Λειτουργίας</h3>
+      <table class="hours-table">
+        <tr><td>Δευτέρα – Παρασκευή</td><td>12:00 – 00:00</td></tr>
+        <tr><td>Σάββατο</td><td>11:00 – 01:00</td></tr>
+        <tr class="today"><td>Κυριακή ✦</td><td>11:00 – 23:00</td></tr>
+      </table>
+    </div>
+
+    <div class="reveal">
+      <div class="map-placeholder">
+        <div class="map-pin">📌</div>
+        <p>Πλατεία Κεντρική, Άγιος Λουκάς</p>
+        <a href="https://maps.google.com" target="_blank">Άνοιγμα στο Google Maps →</a>
+      </div>
+
+      <div style="margin-top:2rem;padding:2rem;background:var(--cream);border-radius:4px;border:1px solid rgba(91,127,166,0.12);">
+        <h3 style="font-family:'Playfair Display',serif;font-style:italic;margin-bottom:1.2rem;color:var(--dark);">Κράτηση Τραπεζιού</h3>
+        <div style="display:flex;flex-direction:column;gap:0.8rem;">
+          <input type="text" placeholder="Ονοματεπώνυμο" style="padding:0.8rem 1rem;border:1px solid rgba(91,127,166,0.2);border-radius:3px;background:var(--warm-white);font-family:'Raleway',sans-serif;font-size:0.85rem;outline:none;color:var(--dark);">
+          <input type="tel" placeholder="Τηλέφωνο" style="padding:0.8rem 1rem;border:1px solid rgba(91,127,166,0.2);border-radius:3px;background:var(--warm-white);font-family:'Raleway',sans-serif;font-size:0.85rem;outline:none;color:var(--dark);">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.8rem;">
+            <input type="date" style="padding:0.8rem 1rem;border:1px solid rgba(91,127,166,0.2);border-radius:3px;background:var(--warm-white);font-family:'Raleway',sans-serif;font-size:0.85rem;outline:none;color:var(--dark);">
+            <select style="padding:0.8rem 1rem;border:1px solid rgba(91,127,166,0.2);border-radius:3px;background:var(--warm-white);font-family:'Raleway',sans-serif;font-size:0.85rem;outline:none;color:var(--dark);">
+              <option>1-2 άτομα</option>
+              <option>3-4 άτομα</option>
+              <option>5-6 άτομα</option>
+              <option>7+ άτομα</option>
+            </select>
+          </div>
+          <button onclick="alert('Ευχαριστούμε! Θα επικοινωνήσουμε σύντομα.')" class="btn btn-primary" style="width:100%;text-align:center;border:none;">Αποστολή Κράτησης</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Το Μεράκι της Γιωτάννας</div>
+  <ul class="footer-links">
+    <li><a href="#about">Σχετικά</a></li>
+    <li><a href="#menu">Μενού</a></li>
+    <li><a href="#atmosphere">Χώρος</a></li>
+    <li><a href="#contact">Επικοινωνία</a></li>
+  </ul>
+  <p>© 2025 Το Μεράκι της Γιωτάννας · Πλατεία Κεντρική, Άγιος Λουκάς · Όλα τα δικαιώματα διατηρούνται.</p>
+</footer>
+
+<script>
+  // Sticky nav shadow
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+ 
+  // Menu tabs
+  function switchTab(btn, cat) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.menu-category').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('cat-' + cat).classList.add('active');
+  }
+ 
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+ 
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+ 
+  // Highlight today in hours
+  const days = ['Κυριακή', 'Δευτέρα', 'Τρίτη', 'Τετάρτη', 'Πέμπτη', 'Παρασκευή', 'Σάββατο'];
+  const today = days[new Date().getDay()];
+  document.querySelectorAll('.hours-table tr td:first-child').forEach(td => {
+    if (td.textContent.includes(today)) td.parentElement.classList.add('today');
+  });
+ 
+  // About card data
+  // Accordion
+  function toggleAcc(trigger) {
+    const item = trigger.closest('.acc-item');
+    const isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.acc-item').forEach(i => i.classList.remove('open'));
+    // Open clicked if it was closed
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+
+</body>
+</html>
